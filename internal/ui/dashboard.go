@@ -6,18 +6,21 @@ import (
 )
 
 type Dashboard struct {
-	Loading bool
-	Message string
-	Weather string
+	Loading        bool
+	Message        string
+	Weather        string
+	GithubPrAmount int
 }
 
 func NewDashboard() Dashboard {
 	daysWeather := widgets.GetWeather()
+	githubPrAmount := widgets.GetPendingPullRequestAmount()
 
 	return Dashboard{
-		Loading: false,
-		Message: "Prêt.",
-		Weather: daysWeather,
+		Loading:        false,
+		Message:        "Prêt.",
+		Weather:        daysWeather,
+		GithubPrAmount: githubPrAmount,
 	}
 }
 
