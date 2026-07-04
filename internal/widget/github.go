@@ -16,7 +16,7 @@ type githubResponse struct {
 	} `json:"data"`
 }
 
-func GetPendingPullRequestAmount() int {
+func GetPendingPullRequestAmount(GithubToken string) int {
 
 	jsonData := []byte(`{
 		"query": "query { viewer { pullRequests(states: OPEN) { totalCount } } }"
@@ -24,7 +24,7 @@ func GetPendingPullRequestAmount() int {
 
 	req, err := http.NewRequest("POST", "https://api.github.com/graphql", bytes.NewBuffer(jsonData))
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer ")
+	req.Header.Set("Authorization", "Bearer "+GithubToken)
 
 	client := &http.Client{}
 	resp, err := client.Do(req)

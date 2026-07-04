@@ -12,9 +12,9 @@ type Dashboard struct {
 	GithubPrAmount int
 }
 
-func NewDashboard() Dashboard {
+func NewDashboard(GithubToken string) Dashboard {
 	daysWeather := widgets.GetWeather()
-	githubPrAmount := widgets.GetPendingPullRequestAmount()
+	githubPrAmount := widgets.GetPendingPullRequestAmount(GithubToken)
 
 	return Dashboard{
 		Loading:        false,
