@@ -10,17 +10,20 @@ type Dashboard struct {
 	Message        string
 	Weather        string
 	GithubPrAmount int
+	GithubPRs      []widgets.PullRequest
 }
 
 func NewDashboard(GithubToken string) Dashboard {
 	daysWeather := widgets.GetWeather()
 	githubPrAmount := widgets.GetPendingPullRequestAmount(GithubToken)
+	prDetails := widgets.GetPendingPullRequestDetails(GithubToken)
 
 	return Dashboard{
 		Loading:        false,
 		Message:        "Prêt.",
 		Weather:        daysWeather,
 		GithubPrAmount: githubPrAmount,
+		GithubPRs:      prDetails,
 	}
 }
 
